@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>逆熵图书-吴俊满 · 执行会议-009 总结</title>
+<style>
+  :root {
+    --bg: #F5F4ED;
+    --paper: #FAF9F5;
+    --ink: #2D2A26;
+    --ink-soft: #4A4742;
+    --muted: #8C8579;
+    --line: #E8E4D8;
+    --line-soft: #EFEBE0;
+    --accent: #C96442;
+    --accent-soft: #F4E4DA;
+    --accent-line: #E5BFAB;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+  body {
+    font-family: ui-serif, "Iowan Old Style", "Songti SC", "Source Han Serif SC", "Noto Serif CJK SC", "PingFang SC", Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.75;
+    padding: 56px 20px 80px;
+    font-size: 16px;
+    overflow-wrap: anywhere;
+  }
+  .sans {
+    font-family: -apple-system, "Inter", "PingFang SC", "Helvetica Neue", sans-serif;
+  }
+  .container { max-width: 760px; margin: 0 auto; }
+
+  /* HEADER */
+  header {
+    background: var(--paper);
+    padding: 56px 56px 44px;
+    border-radius: 16px 16px 0 0;
+    border: 1px solid var(--line);
+    border-bottom: none;
+  }
+  .eyebrow {
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.22em;
+    color: var(--accent);
+    text-transform: uppercase;
+    font-weight: 600;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 6px; height: 6px;
+    background: var(--accent);
+    border-radius: 50%;
+    display: inline-block;
+  }
+  h1 {
+    font-size: 34px;
+    color: var(--ink);
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+    margin-bottom: 14px;
+  }
+  .sub {
+    font-size: 16px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    font-style: italic;
+  }
+  .meta {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 20px 32px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  .meta-item { font-family: -apple-system, "Inter", sans-serif; font-size: 14px; }
+  .meta-item .k {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+  .meta-item .v { color: var(--ink); font-weight: 500; }
+
+  /* MAIN */
+  main {
+    background: var(--paper);
+    padding: 8px 56px 56px;
+    border-radius: 0 0 16px 16px;
+    border: 1px solid var(--line);
+    border-top: none;
+  }
+  section { padding: 36px 0; border-bottom: 1px solid var(--line-soft); }
+  section:last-child { border-bottom: none; padding-bottom: 12px; }
+
+  h2 {
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    color: var(--accent);
+    font-weight: 600;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  h3 {
+    font-size: 17px;
+    color: var(--ink);
+    font-weight: 600;
+    margin-bottom: 14px;
+    letter-spacing: -0.005em;
+  }
+
+  /* LISTS */
+  ol, ul { padding-left: 0; list-style: none; }
+  .num-list { counter-reset: item; }
+  .num-list li {
+    counter-increment: item;
+    position: relative;
+    padding: 10px 0 10px 40px;
+    color: var(--ink-soft);
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .num-list li + li { border-top: 1px dashed var(--line-soft); }
+  .num-list li::before {
+    content: counter(item);
+    position: absolute;
+    left: 0;
+    top: 14px;
+    width: 26px;
+    height: 26px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 50%;
+    font-size: 12px;
+    font-weight: 700;
+    font-family: -apple-system, "Inter", sans-serif;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .num-list strong { color: var(--ink); font-weight: 600; }
+
+  /* QUOTE */
+  .quote {
+    margin: 32px 0 0;
+    padding: 24px 28px;
+    background: var(--accent-soft);
+    border-radius: 12px;
+    color: var(--ink);
+    font-size: 18px;
+    line-height: 1.65;
+    border-left: 3px solid var(--accent);
+  }
+  .quote-label {
+    display: block;
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .quote strong { font-weight: 700; }
+
+  /* PULL */
+  .pull {
+    padding: 24px 28px;
+    background: var(--accent-soft);
+    color: var(--ink);
+    margin-bottom: 24px;
+    font-size: 16px;
+    line-height: 1.7;
+    border-radius: 12px;
+  }
+  .pull-label {
+    display: block;
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent-line);
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .pull strong { color: var(--accent); font-weight: 600; }
+
+  /* DECISION GRID */
+  .grid {
+    background: var(--bg);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+  }
+  .grid-row {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 15.5px;
+  }
+  .grid-row:last-child { border-bottom: none; }
+  .grid-row .k {
+    color: var(--muted);
+    font-size: 13px;
+    font-family: -apple-system, "Inter", sans-serif;
+    padding-top: 2px;
+  }
+  .grid-row .v { color: var(--ink-soft); line-height: 1.65; }
+
+  /* ROLE */
+  .role {
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
+  }
+  .role:last-child { margin-bottom: 0; }
+  .role-header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding-bottom: 14px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid var(--line);
+  }
+  .role-header h3 { margin: 0; }
+  .role-tag {
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+  }
+
+  /* TASK */
+  .task {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 14px;
+    padding: 12px 0;
+    font-size: 15px;
+    color: var(--ink-soft);
+    line-height: 1.65;
+    border-bottom: 1px dashed var(--line-soft);
+  }
+  .task:last-child { border-bottom: none; }
+  .badge {
+    font-family: -apple-system, "Inter", sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding-top: 4px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .badge::before {
+    content: "";
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .badge.done { color: var(--muted); }
+  .badge.done::before { background: var(--muted); }
+  .badge.doing { color: var(--accent); }
+  .badge.doing::before { background: var(--accent); }
+  .badge.todo { color: var(--ink); }
+  .badge.todo::before { background: transparent; border: 1.5px solid var(--ink); }
+  .task-body .owner { color: var(--muted); font-size: 14px; margin-left: 4px; font-style: italic; }
+
+  /* NEXT */
+  .next {
+    background: var(--accent-soft);
+    border: 1px solid var(--accent-line);
+    border-radius: 12px;
+    padding: 26px 28px;
+  }
+  .next h3 {
+    color: var(--accent);
+    font-size: 17px;
+    margin-bottom: 18px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--accent-line);
+  }
+  .next-row {
+    display: grid;
+    grid-template-columns: 110px 1fr;
+    padding: 8px 0;
+    font-size: 15.5px;
+  }
+  .next-row .k {
+    color: var(--muted);
+    font-size: 13px;
+    font-family: -apple-system, "Inter", sans-serif;
+  }
+  .next-row .v { color: var(--ink); }
+
+  /* FOOTER */
+  footer {
+    margin-top: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-family: -apple-system, "Inter", sans-serif;
+  }
+
+  @media (max-width: 640px) {
+    body { padding: 32px 14px; font-size: 15px; }
+    header, main { padding-left: 28px; padding-right: 28px; }
+    h1 { font-size: 26px; }
+    .grid-row, .task, .next-row { grid-template-columns: 1fr; gap: 4px; }
+    .meta { grid-template-columns: 1fr 1fr; }
+  }
+  @media print {
+    @page { size:auto; margin:10mm; }
+    body { background:#fff; padding:0; }
+    .container { max-width:none; }
+    header { box-shadow:none; }
+    section,.quote,.pull,.grid,.role,.next { break-inside:avoid; }
+    h2,h3 { break-after:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<header>
+  <div class="eyebrow">执行会议 · 009</div>
+  <h1>逆熵图书 — 吴俊满</h1>
+  <div class="sub">AI 漫剧外包与短剧自制双轨跑通；文案智能体迁至豆包工作 + 结构化 MD；打通飞书提示词库</div>
+  <div class="meta">
+    <div class="meta-item"><span class="k">时间</span><span class="v">2026-12-04 14:59</span></div>
+    <div class="meta-item"><span class="k">时长</span><span class="v">39 分 38 秒</span></div>
+    <div class="meta-item"><span class="k">陪跑老师</span><span class="v">王鑫隆 Lion</span></div>
+    <div class="meta-item"><span class="k">客户参会</span><span class="v">胡梦湘、晓坤（坤哥）</span></div>
+  </div>
+</header>
+
+<main>
+
+<section>
+  <h2>本次会议干了什么</h2>
+  <ol class="num-list">
+    <li><strong>复盘 AI 漫剧外包与内部短剧双轨跑量</strong>：三四分钟 AI 漫剧通过外包合作周产 3–4 条、累计 5–6 条，首批 3 条中 2 条跑爆（《世界遗产/万里长城》跑小几万、ROI 约 2 且内部二次裂变亦跑爆）、1 条卡审未过；本周新出 3 条待过审。内部熟练用豆包产出 15–30 秒剧情开头，跑量稳健；当前抖音未成年审核偏严是主要节奏卡点。</li>
+    <li><strong>定位网页版 GPT 脚本智能体三大瓶颈</strong>：胡梦湘与晓坤反馈网页版 ChatGPT 存在选题/开头不够亮眼、对话框选择性遗忘规则、中医养生类合规过严导致表达过软三大问题；编导 AB 测试确认豆包更贴合抖音带货暗示语境。</li>
+    <li><strong>确定文案主线迁移至「豆包工作 + 结构化 MD 上下文」</strong>：不再在网页对话框反复口头调教；改用桌面端「豆包工作」建项目，将规则写成 <code>agent.md</code>、把历史语料与知识库整理为分类 Markdown 文件迁移实测，同时直连飞书文档与投放半自动化流程。</li>
+    <li><strong>澄清「拆视频 Skill」适用范围并对接外包资源诉求</strong>：明确 10/15 发送的拆视频 Skill 不限于长漫剧，可用于常规带货短剧拆片与脚本改写；客户希望拓展备选带货向 AI 漫剧/视频外包团队，Lion 答应留意合适资源后搭桥建联。</li>
+    <li><strong>对齐视频模板资产化与飞书 CLI 轻量化打通路径</strong>：结合海尼视频工作台案例，明确先按类型沉淀高频爆款模板与提示词；针对客户已有的飞书剧情/提示词库，先用飞书 CLI + 豆包工作打通文档读取与视频生成 API，替代纯手工复制，素材量放大后再搭企业工作台。</li>
+  </ol>
+
+  <div class="quote">
+    <span class="quote-label">本次关键原话</span>
+    <strong>「不管用 ChatGPT 还是豆包工作，核心都要把过往资料整理成结构化 MD 文件、有意识地管理上下文；视频侧先沉淀高频模板，再借飞书 CLI 把提示词库和工作台打通。」</strong><br>— 王鑫隆 Lion · 26:12 / 38:33
+  </div>
+</section>
+
+<section>
+  <h2>本周核心决策</h2>
+
+  <div class="pull">
+    <span class="pull-label">节奏铁律</span>
+    <strong>文案脱离网页对话框，迁入「豆包工作 + 结构化 MD」做稳定上下文管理；视频先沉淀高频模板并用飞书 CLI 打通提示词库，外包与自制双轨并行。</strong>
+  </div>
+
+  <div class="grid">
+    <div class="grid-row"><div class="k">当前优先动作</div><div class="v">下载桌面端「豆包工作」建项目，把原 GPT 规则（<code>agent.md</code>）与爆款/产品语料整理为结构化 Markdown 文件完成迁移与编导实测。</div></div>
+    <div class="grid-row"><div class="k">验收标准</div><div class="v">编导在文化常识与中医养生两类文案上完成豆包工作实测，选题/开头采纳度及抖音合规暗示表达优于原网页 GPT；飞书提示词库通过飞书 CLI 跑通首条调用。</div></div>
+    <div class="grid-row"><div class="k">协作机制</div><div class="v">客户会后补发网页 GPT 不理想对话截图供 Lion 复核校准；外包长漫剧继续按周投放回收数据，Lion 同步留意成熟带货向 AI 视频团队牵线。</div></div>
+    <div class="grid-row"><div class="k">下阶段触发条件</div><div class="v">豆包工作 + MD 迁移产出稳定样本、飞书 CLI 提示词库跑通、本周 3 条外包漫剧过审并回收投放 ROI 后，进入企业视频模板工作台规划。</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>落地清单</h2>
+
+  <div class="role">
+    <div class="role-header"><h3>客户侧</h3><span class="role-tag">胡梦湘 · 晓坤 · 编导团队</span></div>
+    <div class="task"><div class="badge doing">进行中</div><div class="task-body">下载桌面端「豆包工作」新建项目，将原 GPT 规则写成 <code>agent.md</code>、历史语料与知识库整理为结构化 MD 文件并迁移试跑（A06）<span class="owner">— 胡梦湘 + 晓坤 · 证据：项目结构与编导实测对比</span></div></div>
+    <div class="task"><div class="badge doing">进行中</div><div class="task-body">持续按类型给飞书爆款剧情与提示词库打标签，尝试用飞书 CLI + 豆包工作打通文档读取与生成（A09）<span class="owner">— 胡梦湘 + 晓坤 · 证据：分类模板库与 CLI 调用记录</span></div></div>
+    <div class="task"><div class="badge doing">进行中</div><div class="task-body">会后补发网页版 GPT 产出不理想的对话截图给 Lion 复核，并回收中医/文化品在豆包工作迁移后的脚本反馈（A02/A03/A05）<span class="owner">— 胡梦湘 · 证据：群内截图与实测样稿</span></div></div>
+    <div class="task"><div class="badge todo">待启动</div><div class="task-body">选 1 条常规短剧或带货参考视频实测 10/15 发送的《拆视频_可分发版》Skill（A08）<span class="owner">— 胡梦湘 / 编导 · 证据：拆片结果与改写脚本</span></div></div>
+  </div>
+
+  <div class="role">
+    <div class="role-header"><h3>陪跑团队侧</h3><span class="role-tag">Lion</span></div>
+    <div class="task"><div class="badge doing">进行中</div><div class="task-body">复核客户补发的 GPT 不理想对话截图，协助校准豆包工作结构化 MD 规则与飞书 CLI 联调（A05）<span class="owner">— 交付：规则优化建议与联调指导</span></div></div>
+    <div class="task"><div class="badge todo">待启动</div><div class="task-body">留意并引荐技术扎实、具备成熟带货信息流经验（图书/食品/美妆等）的 AI 漫剧/视频外包团队（A10）<span class="owner">— 交付：推荐团队清单与搭桥建联</span></div></div>
+    <div class="task"><div class="badge todo">待启动</div><div class="task-body">补发 9.29 承诺的达人口吻、标题公式与开头钩子参考 Skill（A07）<span class="owner">— 交付：群内发送记录</span></div></div>
+  </div>
+
+  <div class="role">
+    <div class="role-header"><h3>本次会议已完成</h3><span class="role-tag">Closed</span></div>
+    <div class="task"><div class="badge done">完成</div><div class="task-body">复盘 AI 漫剧外包首批 3 爆 2（ROI 约 2）与内部 15–30 秒短剧跑量现状，明确抖音未成年审核卡点<span class="owner">— 证据：02:27–12:57 屏幕展示与口述复盘</span></div></div>
+    <div class="task"><div class="badge done">完成</div><div class="task-body">完成网页版 GPT 三大卡点诊断与豆包 AB 测复盘，拍板迁移至「豆包工作 + 结构化 MD」路线<span class="owner">— 证据：12:58–28:22 共识结论</span></div></div>
+    <div class="task"><div class="badge done">完成</div><div class="task-body">对齐海尼企业视频模板工作台思路与飞书 CLI 打通客户既有提示词库的轻量化落地路径<span class="owner">— 证据：30:55–39:17 案例演示与方案确认</span></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>下次会议方向</h2>
+  <div class="next">
+    <h3>验收豆包工作 + MD 迁移实测与飞书提示词库打通效果</h3>
+    <div class="next-row"><span class="k">触发条件</span><span class="v">完成豆包工作项目搭建与结构化 MD 迁移并跑出首批编导样本，同时本周 3 条外包漫剧过审拿到投放数据。</span></div>
+    <div class="next-row"><span class="k">预计时间</span><span class="v">待群内约时间（预计 1–2 周后）</span></div>
+    <div class="next-row"><span class="k">必须验收</span><span class="v">① 豆包工作在文化常识选题/开头与中医养生暗示表达上的实测样本；② 飞书 CLI 读取提示词库调用记录；③ 拆视频 Skill 试跑结果与外包新一批数据。</span></div>
+    <div class="next-row"><span class="k">当前风险</span><span class="v">抖音未成年审核收紧拖慢外包漫剧测试节奏；若仅换模型而不做结构化 MD 上下文管理，仍会出现规则遗忘与产出波动。</span></div>
+  </div>
+</section>
+
+</main>
+
+<footer>正心 AI 陪跑项目 · 第 10 期 · Lion 组 · 2026.12.04 · 源头：https://zhengxinai.feishu.cn/minutes/obcnl5wk6mp1f7l3m76m8v34</footer>
+
+</div>
+</body>
+</html>
